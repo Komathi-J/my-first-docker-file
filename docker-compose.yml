@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:                     # 1. This is our Flask container
+    build: .               # - Build it using the Dockerfile in this directory
+    ports:
+      - "5000:5000"        # - Map port 5000 on my laptop to port 5000 inside
+    volumes:
+      - .:/app             # - Mount my local folder here for live code editing
+    depends_on:
+      - redis              # - Don't start this container until Redis is ready
+
+  redis:                   # 2. This is our Redis container
+    image: "redis:alpine"  # - Don't build a Dockerfile, just pull this public image
